@@ -13,7 +13,13 @@ EXCUSE = (
 )
 
 
+# The gate requires a single sentence of 1-180 characters.
+MAX_CHARS = 180
+
+
 def main() -> None:
+    if not 1 <= len(EXCUSE) <= MAX_CHARS:
+        raise SystemExit(f"excuse must be 1-{MAX_CHARS} chars, got {len(EXCUSE)}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
